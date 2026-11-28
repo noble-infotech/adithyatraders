@@ -1,0 +1,310 @@
+/* =====================================================================
+   ANIMATIONS — "Soft Focus" theme
+   ---------------------------------------------------------------------
+   Smooth blur-to-sharp entrances, a centre-out hero reveal, a gentle
+   float on cards and soft glow/shine hovers.
+
+   • Drop-in replacement: keeps every keyframe name style.css uses,
+     so only this file needs to change.
+   • No scroll-triggered effects — content is always visible.
+     Animations run on page load, on hover, or as small looping details.
+   ===================================================================== */
+
+/* ---------- Easing used by this theme ---------- */
+:root {
+  --soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --bounce: cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+
+/* =====================================================================
+   1. PAGE LOAD
+   ===================================================================== */
+
+/* page change: fades in from a soft blur */
+.page-enter {
+  animation: pageIn 0.8s var(--soft) both;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; filter: blur(10px); transform: scale(0.99); }
+  to { opacity: 1; filter: none; transform: none; }
+}
+
+/* general entrance (hero side text, stats, breadcrumbs, errors) */
+@keyframes fadeUp {
+  from { opacity: 0; filter: blur(8px); transform: translateY(16px); }
+  to { opacity: 1; filter: none; transform: none; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* top bar + navbar drop in */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-24px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* hero + banner titles: each word rises out of a blur */
+@keyframes wordUp {
+  0% { opacity: 0; transform: translateY(70%); filter: blur(12px); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+/* hero image + inner page banners: focus pull */
+@keyframes heroZoomOut {
+  from { transform: scale(1.18); filter: blur(14px) saturate(0.6) brightness(0.8); }
+  to { transform: scale(1); filter: none; }
+}
+
+/* slow drift on banner images after they load */
+@keyframes kenBurns {
+  0% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.05) translate(-1%, 0.5%); }
+  100% { transform: scale(1.08) translate(1%, -1%); }
+}
+
+/* hero image frame opens from the centre outwards */
+@keyframes clipReveal {
+  from { clip-path: inset(10% 50% 10% 50% round var(--radius-lg)); }
+  to { clip-path: inset(0 0 0 0 round var(--radius-lg)); }
+}
+
+/* preloader */
+@keyframes logoIn {
+  0% { opacity: 0; transform: scale(0.6); filter: blur(10px); }
+  60% { opacity: 1; transform: scale(1.06); filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes loadBar {
+  0% { transform: translateX(-100%); }
+  60% { transform: translateX(-20%); }
+  100% { transform: translateX(0); }
+}
+
+/* small pop for floating buttons */
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.3) rotate(-30deg); }
+  70% { opacity: 1; transform: scale(1.12) rotate(6deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* =====================================================================
+   2. LOOPING DETAILS
+   ===================================================================== */
+
+/* client logos strip (must end at -50% for a seamless loop) */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* CTA background glows */
+@keyframes floatY {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(14px, -16px) scale(1.06); }
+  66% { transform: translate(-10px, 8px) scale(0.96); }
+}
+
+/* CTA mesh pattern */
+@keyframes meshMove {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 440px 220px, -440px 220px; }
+}
+
+/* WhatsApp button: soft breathing ring */
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.7; }
+  70% { opacity: 0.15; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* map pin: drop + squash */
+@keyframes pinBounce {
+  0%, 100% { transform: translate(-50%, -100%) scale(1, 1); }
+  40% { transform: translate(-50%, calc(-100% - 14px)) scale(0.94, 1.06); }
+  55% { transform: translate(-50%, -100%) scale(1.12, 0.88); }
+  70% { transform: translate(-50%, calc(-100% - 4px)) scale(0.98, 1.02); }
+}
+
+/* map pin: ripple rings */
+@keyframes ripple {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+}
+
+/* "Our Commitment" card ring */
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+/* =====================================================================
+   3. HOVER / INTERACTION KEYFRAMES
+   ===================================================================== */
+
+/* arrow inside the circle: slides out and back in */
+@keyframes arrowSwipe {
+  0% { transform: translateX(0); }
+  40% { transform: translateX(150%); opacity: 0; }
+  41% { transform: translateX(-150%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+/* light sweep across the address card */
+@keyframes shine {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to { transform: translateX(260%) skewX(-20deg); }
+}
+
+/* highlight when a service is opened from a link */
+@keyframes targetGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(243, 101, 35, 0); }
+  25% { box-shadow: 0 0 0 6px rgba(243, 101, 35, 0.35); }
+  50% { box-shadow: 0 0 0 2px rgba(243, 101, 35, 0.6); }
+}
+
+/* form field error */
+@keyframes shake {
+  15%, 55% { transform: translateX(-6px); }
+  35%, 75% { transform: translateX(6px); }
+  90% { transform: translateX(-2px); }
+}
+
+/* new in this theme */
+@keyframes iconSpin {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+@keyframes wiggle {
+  0%, 86%, 100% { rotate: 0deg; }
+  89% { rotate: -14deg; }
+  92% { rotate: 12deg; }
+  95% { rotate: -6deg; }
+  98% { rotate: 3deg; }
+}
+
+@keyframes btnShine {
+  from { transform: translateX(-130%) skewX(-20deg); }
+  to { transform: translateX(330%) skewX(-20deg); }
+}
+
+@keyframes softFloat {
+  0%, 100% { translate: 0 -8px; }
+  50% { translate: 0 -12px; }
+}
+
+/* =====================================================================
+   4. THEME HOVER EFFECTS
+   (this file loads after style.css, so these refine the base hovers)
+   ===================================================================== */
+
+/* buttons: light sweep on top of the colour fill */
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-130%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  animation: btnShine 0.8s var(--soft);
+}
+
+/* images: zoom with a slight turn and colour boost */
+.img-zoom img {
+  transition: transform 1.2s var(--soft), filter 0.6s ease;
+}
+
+.img-zoom:hover img,
+.hover-parent:hover .img-zoom img {
+  transform: scale(1.08) rotate(0.8deg);
+  filter: saturate(1.15) contrast(1.03);
+}
+
+/* round icons: full spin on hover */
+.hover-parent:hover .icon-circle {
+  transform: scale(1.08);
+  animation: iconSpin 0.7s var(--soft);
+}
+
+/* cards: lift then float gently while hovered */
+.service-card:hover,
+.icon-card:hover,
+.info-card:hover {
+  animation: softFloat 2.6s ease-in-out 0.5s infinite;
+  box-shadow: 0 24px 50px -24px rgba(94, 107, 79, 0.45);
+}
+
+/* process + site chips: subtle glow */
+.process-card:hover {
+  box-shadow: inset 0 0 0 1px rgba(243, 101, 35, 0.25);
+}
+
+.site-chip:hover {
+  box-shadow: 0 14px 30px -14px rgba(94, 107, 79, 0.9);
+}
+
+/* industry cards: dark card glows softly */
+.industry-card.is-active {
+  box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.55);
+}
+
+/* nav pill: springier slide */
+.navbar__indicator {
+  transition: transform 0.55s var(--bounce), width 0.55s var(--bounce), opacity 0.3s;
+}
+
+/* logo: small bounce on hover */
+.navbar__logo:hover img,
+.footer__logo:hover img {
+  transform: translateY(-2px) scale(1.04);
+}
+
+/* floating WhatsApp: pops in, then a little wiggle every few seconds */
+.wa-float {
+  animation: popIn 0.7s var(--bounce) 1.2s both, wiggle 5s ease-in-out 3s infinite;
+}
+
+/* footer links: slide with a coloured underline */
+.footer__col a:hover {
+  color: var(--black);
+}
+
+/* area pills: springy lift */
+.area-pill {
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s, translate 0.45s var(--bounce);
+}
+
+/* =====================================================================
+   5. RESPECT USER MOTION SETTINGS
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== Home header image: simple fade-in only ===== */
+.hero__media {
+  animation: fadeIn 1s ease-out both;
+}
+
+.hero__img img {
+  animation: none;
+}
