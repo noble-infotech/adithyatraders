@@ -1,3 +1,5 @@
+# Render Blueprint: demo site, Django API and React website.
+# The database is outside Render (e.g. Neon), given through DATABASE_URL.
 services:
   - type: web
     name: adithyatraders-demo
@@ -9,3 +11,42 @@ services:
       - type: rewrite
         source: /*
         destination: /index.html
+
+  - type: web
+    runtime: python
+    name: adithyatraders-api
+    rootDir: backend
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://adithyatraders-website.onrender.com
+      - key: DATABASE_URL
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
+
+  - type: web
+    runtime: static
+    name: adithyatraders-website
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://adithyatraders-api.onrender.com/api
